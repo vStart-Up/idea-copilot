@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea Co-pilot — From spark to pitch.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" crossorigin>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:      #0D0B08;
+  --bg2:     #141210;
+  --bg3:     #1C1916;
+  --cream:   #F0EDE6;
+  --cream2:  #D4CFC5;
+  --cream3:  #A8A39A;
+  --amber:   #D4882A;
+  --amber2:  #F0A53C;
+  --border:  rgba(240,237,230,0.08);
+  --border2: rgba(240,237,230,0.15);
+  --green:   #3A9D6A;
+  --teal:    #2A9D8B;
+  --blue:    #3A7BD5;
+  --purple:  #7B5CFF;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── NOISE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: 0.5;
+}
+
+/* ── GRID BACKGROUND ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(240,237,230,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,237,230,0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* ── AMBIENT GLOW ── */
+.glow {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-1 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(212,136,42,0.07) 0%, transparent 70%);
+  top: -200px; left: 50%; transform: translateX(-50%);
+}
+.glow-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(58,123,213,0.05) 0%, transparent 70%);
+  bottom: 100px; right: -100px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center;
+  padding: 0 48px; height: 56px;
+  background: rgba(13,11,8,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  display: flex; align-items: center; gap: 2px;
+}
+.nav-logo .dot { color: var(--amber); }
+.nav-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-pill {
+  padding: 6px 14px;
+  border-radius: 2px;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  color: var(--cream2);
+  background: transparent;
+  transition: all 0.2s;
+  font-family: 'DM Mono', monospace;
+}
+.nav-pill:hover { border-color: var(--amber); color: var(--amber); }
+.nav-pill.primary {
+  background: var(--amber); border-color: var(--amber);
+  color: #0D0B08; font-weight: 600;
+}
+.nav-pill.primary:hover { background: var(--amber2); border-color: var(--amber2); }
+
+/* ── HERO ── */
+#hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 24px 80px;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 12px;
+  opacity: 0; animation: rise 0.8s ease 0.1s forwards;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; width: 48px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber));
+  opacity: 0.5;
+}
+.hero-eyebrow::after { background: linear-gradient(90deg, var(--amber), transparent); }
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px, 9vw, 108px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  margin-bottom: 10px;
+  opacity: 0; animation: rise 0.8s ease 0.25s forwards;
+}
+.hero-title .line2 {
+  display: block;
+  color: var(--amber);
+  font-style: italic;
+}
+
+.hero-sub {
+  font-size: 17px; font-weight: 300;
+  color: var(--cream2);
+  max-width: 480px;
+  line-height: 1.75;
+  margin: 28px auto 52px;
+  opacity: 0; animation: rise 0.8s ease 0.4s forwards;
+}
+
+/* ── CTA CARDS ── */
+.cta-row {
+  display: flex; gap: 16px; justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0; animation: rise 0.8s ease 0.55s forwards;
+  margin-bottom: 72px;
+}
+
+.cta-card {
+  position: relative;
+  width: 280px;
+  padding: 28px 24px 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  text-decoration: none;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+  text-align: left;
+}
+.cta-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(212,136,42,0.06) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.25s;
+}
+.cta-card:hover { transform: translateY(-4px); border-color: var(--amber); box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 0 1px rgba(212,136,42,0.2); }
+.cta-card:hover::before { opacity: 1; }
+.cta-card.secondary { background: var(--bg2); }
+.cta-card.secondary:hover { border-color: var(--teal); box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 0 1px rgba(42,157,139,0.2); }
+.cta-card.secondary::before { background: linear-gradient(135deg, rgba(42,157,139,0.06) 0%, transparent 60%); }
+
+.cta-card-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 4px;
+}
+.tag-dot { width: 5px; height: 5px; border-radius: 50%; }
+.cta-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--cream); letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.cta-card-body {
+  font-size: 13px; color: var(--cream3);
+  line-height: 1.6;
+  flex: 1;
+}
+.cta-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.cta-card-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.cta-chip {
+  padding: 3px 8px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  font-size: 10px; color: var(--cream3);
+  font-family: 'DM Mono', monospace;
+}
+.cta-arrow {
+  font-size: 18px; color: var(--cream3);
+  transition: all 0.2s; flex-shrink: 0;
+}
+.cta-card:hover .cta-arrow { color: var(--amber); transform: translate(3px, -3px); }
+.cta-card.secondary:hover .cta-arrow { color: var(--teal); }
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: flex; gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+  opacity: 0; animation: rise 0.8s ease 0.7s forwards;
+  max-width: 640px; width: 100%;
+}
+.stat {
+  flex: 1; padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  background: var(--bg2);
+  transition: background 0.2s;
+}
+.stat:last-child { border-right: none; }
+.stat:hover { background: var(--bg3); }
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--amber); letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 11px; color: var(--cream3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── FEATURE STRIP ── */
+#features {
+  position: relative; z-index: 1;
+  padding: 80px 48px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.features-inner { max-width: 1100px; margin: 0 auto; }
+.features-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 48px; text-align: center;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+}
+.feature-cell {
+  background: var(--bg3);
+  padding: 28px 24px;
+  transition: background 0.2s;
+}
+.feature-cell:hover { background: var(--bg); }
+.feature-icon {
+  width: 36px; height: 36px;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; margin-bottom: 14px;
+  border: 1px solid var(--border2);
+}
+.feature-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--cream); letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.feature-body { font-size: 13px; color: var(--cream3); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  padding: 40px 48px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800;
+  color: var(--cream); letter-spacing: -0.02em;
+}
+.footer-logo .dot { color: var(--amber); }
+.footer-links { display: flex; gap: 24px; }
+.footer-link {
+  font-size: 12px; color: var(--cream3);
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: var(--amber); }
+.footer-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--cream3);
+  letter-spacing: 0.04em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SCROLLING TICKER ── */
+.ticker-wrap {
+  position: relative; z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  background: var(--bg);
+}
+.ticker {
+  display: flex; gap: 0;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--cream3);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-sep { color: var(--amber); opacity: 0.5; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 720px) {
+  nav { padding: 0 20px; }
+  #hero { padding: 90px 20px 60px; }
+  .cta-row { flex-direction: column; align-items: center; }
+  .cta-card { width: 100%; max-width: 340px; }
+  .features-grid { grid-template-columns: 1fr; }
+  #features { padding: 60px 20px; }
+  footer { padding: 32px 20px; flex-direction: column; gap: 20px; }
+  .stats-row { flex-direction: column; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); }
+  .stat:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Idea<span class="dot">·</span>Co-pilot</div>
+  <div class="nav-right">
+    <a href="idea-copilot-pitch.html" class="nav-pill">Pitch deck</a>
+    <a href="idea-copilot-prototype.html" class="nav-pill primary">Launch app →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">prototype v0.1 · confidential · India-first</div>
+  <h1 class="hero-title">
+    From raw idea
+    <span class="line2">to pitch-ready.</span>
+  </h1>
+  <p class="hero-sub">An AI-powered co-pilot that transforms startup concepts into structured investor collaterals — through continuous, intelligent conversation.</p>
+
+  <div class="cta-row">
+    <a href="idea-copilot-prototype.html" class="cta-card">
+      <div class="cta-card-tag" style="color:#D4882A">
+        <div class="tag-dot" style="background:#D4882A"></div>
+        Live prototype
+      </div>
+      <div class="cta-card-title">Launch the co-pilot</div>
+      <div class="cta-card-body">Experience the full AI ideation flow — 5 user profiles, 3 generational UX themes, live pitch collateral generation.</div>
+      <div class="cta-card-footer">
+        <div class="cta-card-chips">
+          <span class="cta-chip">AI-powered</span>
+          <span class="cta-chip">3 themes</span>
+          <span class="cta-chip">live</span>
+        </div>
+        <span class="cta-arrow">↗</span>
+      </div>
+    </a>
+
+    <a href="idea-copilot-pitch.html" class="cta-card secondary">
+      <div class="cta-card-tag" style="color:#2A9D8B">
+        <div class="tag-dot" style="background:#2A9D8B"></div>
+        Investor pitch
+      </div>
+      <div class="cta-card-title">Read the pitch deck</div>
+      <div class="cta-card-body">Full product story — architecture, user journey, commercial model, ₹79k peak MRR, and the ₹2.4Cr seed ask.</div>
+      <div class="cta-card-footer">
+        <div class="cta-card-chips">
+          <span class="cta-chip">7 sections</span>
+          <span class="cta-chip">INR pricing</span>
+          <span class="cta-chip">roadmap</span>
+        </div>
+        <span class="cta-arrow">↗</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-val">5</div>
+      <div class="stat-label">User profiles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">3</div>
+      <div class="stat-label">UX themes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">4</div>
+      <div class="stat-label">Collateral types</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">₹79k</div>
+      <div class="stat-label">Peak MRR / seat</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <!-- first copy -->
+    <div class="ticker-item">AI ideation <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">pitch deck outline <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">one-pager <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">market sizing <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">pattern matching <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">OAuth 2.0 <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">enterprise-grade <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">India-first <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">consultant on call <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">sponsor layer <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">real-time collab <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">TAM / SAM / SOM <span class="ticker-sep">·</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">AI ideation <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">pitch deck outline <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">one-pager <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">market sizing <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">pattern matching <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">OAuth 2.0 <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">enterprise-grade <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">India-first <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">consultant on call <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">sponsor layer <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">real-time collab <span class="ticker-sep">·</span></div>
+    <div class="ticker-item">TAM / SAM / SOM <span class="ticker-sep">·</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-inner">
+    <div class="features-label fade-up">What's inside</div>
+    <div class="features-grid">
+
+      <div class="feature-cell fade-up">
+        <div class="feature-icon" style="background:rgba(212,136,42,0.1);border-color:rgba(212,136,42,0.2)">🚀</div>
+        <div class="feature-title">AI ideation co-pilot</div>
+        <div class="feature-body">One sharp question at a time. Tracks problem, market, solution, and business model signals. Readiness score climbs in real time.</div>
+      </div>
+
+      <div class="feature-cell fade-up">
+        <div class="feature-icon" style="background:rgba(42,157,139,0.1);border-color:rgba(42,157,139,0.2)">📋</div>
+        <div class="feature-title">4 pitch collaterals</div>
+        <div class="feature-body">Pitch deck outline, one-pager, problem–solution narrative, and live TAM/SAM/SOM market sizing — generated simultaneously.</div>
+      </div>
+
+      <div class="feature-cell fade-up">
+        <div class="feature-icon" style="background:rgba(123,92,255,0.1);border-color:rgba(123,92,255,0.2)">🎨</div>
+        <div class="feature-title">3 generational UX themes</div>
+        <div class="feature-body">Millennial editorial warmth, Gen-Z dark brutalism, Gen-Alpha maximalist gradients. Switchable live from the topbar.</div>
+      </div>
+
+      <div class="feature-cell fade-up">
+        <div class="feature-icon" style="background:rgba(196,98,45,0.1);border-color:rgba(196,98,45,0.2)">👥</div>
+        <div class="feature-title">5 concurrent sessions</div>
+        <div class="feature-body">Co-founder mode built in. Five named profiles — CEO, CPO, CTO, Advisor, Investor — each with their own live session context.</div>
+      </div>
+
+      <div class="feature-cell fade-up">
+        <div class="feature-icon" style="background:rgba(58,157,106,0.1);border-color:rgba(58,157,106,0.2)">🏗️</div>
+        <div class="feature-title">Enterprise architecture</div>
+        <div class="feature-body">6-layer design — security perimeter, OAuth/SSO, UI shell, state engine, AI layer, and data integration. Built to scale.</div>
+      </div>
+
+      <div class="feature-cell fade-up">
+        <div class="feature-icon" style="background:rgba(58,123,213,0.1);border-color:rgba(58,123,213,0.2)">💰</div>
+        <div class="feature-title">5-tier commercial model</div>
+        <div class="feature-body">Free → Learn (₹4,990) → Pro (₹19,990) → Growth (₹79,990) → Enterprise. Six revenue streams including sponsor layer and consultant on call.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Idea<span class="dot">·</span>Co-pilot</div>
+  <div class="footer-links">
+    <a href="idea-copilot-prototype.html" class="footer-link">Launch app</a>
+    <a href="idea-copilot-pitch.html" class="footer-link">Pitch deck</a>
+  </div>
+  <div class="footer-note">CONFIDENTIAL · prototype v0.1 · © 2025 Idea Co-pilot</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
