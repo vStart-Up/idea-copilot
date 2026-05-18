@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea Co-pilot — Investor Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" crossorigin>
+<style>
+/* ═══════════════════════════════ RESET ═══════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0D0B08;
+  color: #F0EDE6;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════ VARIABLES ═══════════════════════════════ */
+:root {
+  --cream: #F0EDE6;
+  --cream2: #D4CFC5;
+  --cream3: #A8A39A;
+  --bg: #0D0B08;
+  --bg2: #141210;
+  --bg3: #1C1916;
+  --bg4: #242018;
+  --border: rgba(240,237,230,0.08);
+  --border2: rgba(240,237,230,0.14);
+  --amber: #D4882A;
+  --amber2: #F0A53C;
+  --amber-dim: rgba(212,136,42,0.12);
+  --amber-glow: rgba(212,136,42,0.06);
+  --teal: #2A9D8B;
+  --teal-dim: rgba(42,157,139,0.12);
+  --coral: #C4622D;
+  --coral-dim: rgba(196,98,45,0.12);
+  --purple: #7B5CFF;
+  --purple-dim: rgba(123,92,255,0.12);
+  --blue: #3A7BD5;
+  --blue-dim: rgba(58,123,213,0.12);
+  --red: #C44040;
+  --red-dim: rgba(196,64,64,0.12);
+  --green: #3A9D6A;
+  --green-dim: rgba(58,157,106,0.12);
+}
+
+/* ═══════════════════════════════ NOISE TEXTURE ═══════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ═══════════════════════════════ NAV ═══════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; gap: 0;
+  padding: 0 48px;
+  height: 56px;
+  background: rgba(13,11,8,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 800;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  margin-right: auto;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-logo .amber { color: var(--amber); }
+.nav-links { display: flex; gap: 0; }
+.nav-link {
+  padding: 0 16px; height: 56px;
+  display: flex; align-items: center;
+  font-size: 12px; font-weight: 500;
+  color: var(--cream3);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.nav-link:hover { color: var(--cream); border-bottom-color: var(--amber); }
+.nav-cta {
+  margin-left: 24px;
+  padding: 8px 20px;
+  background: var(--amber);
+  color: #0D0B08;
+  font-size: 12px; font-weight: 600;
+  border-radius: 2px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--amber2); }
+
+/* ═══════════════════════════════ SECTIONS ═══════════════════════════════ */
+section { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════ HERO ═══════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,136,42,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(240,237,230,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,237,230,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-label::before, .hero-label::after {
+  content: ''; flex: 1; max-width: 60px;
+  height: 1px; background: var(--amber); opacity: 0.4;
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  margin-bottom: 32px;
+}
+.hero-title em { color: var(--amber); font-style: normal; }
+.hero-sub {
+  font-size: 18px; font-weight: 300;
+  color: var(--cream2);
+  max-width: 540px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+}
+.hero-stats {
+  display: flex; gap: 48px;
+  justify-content: center;
+  margin-bottom: 56px;
+}
+.hero-stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px; font-weight: 800;
+  color: var(--amber);
+  letter-spacing: -0.03em;
+}
+.hero-stat-label { font-size: 12px; color: var(--cream3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+.hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.badge {
+  padding: 6px 14px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  font-size: 11px; font-weight: 500;
+  color: var(--cream2);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+  background: var(--bg3);
+}
+
+/* ═══════════════════════════════ SECTION HEADERS ═══════════════════════════════ */
+.section-wrap { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--amber);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; font-weight: 300;
+  color: var(--cream2);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 64px;
+}
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2) 20%, var(--border2) 80%, transparent);
+  margin: 0;
+}
+
+/* ═══════════════════════════════ ARCHITECTURE ═══════════════════════════════ */
+#architecture { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.arch-layers { display: flex; flex-direction: column; gap: 3px; }
+.arch-layer {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.arch-layer:hover { border-color: var(--border2); }
+.arch-layer-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.arch-layer-header:hover { background: var(--border); }
+.arch-layer-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--cream3);
+  width: 20px; flex-shrink: 0;
+}
+.arch-layer-color { width: 3px; height: 32px; border-radius: 99px; flex-shrink: 0; }
+.arch-layer-info { flex: 1; }
+.arch-layer-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--cream); letter-spacing: -0.01em; }
+.arch-layer-desc { font-size: 12px; color: var(--cream3); margin-top: 1px; }
+.arch-layer-toggle { font-size: 12px; color: var(--cream3); transition: transform 0.2s; }
+.arch-layer-toggle.open { transform: rotate(180deg); }
+.arch-nodes {
+  display: none; padding: 0 20px 16px 56px;
+  flex-wrap: wrap; gap: 8px;
+}
+.arch-nodes.open { display: flex; }
+.arch-node {
+  padding: 8px 14px;
+  border-radius: 3px;
+  font-size: 12px; font-weight: 500;
+  border: 1px solid;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════ USER JOURNEY ═══════════════════════════════ */
+#journey { background: var(--bg); }
+.journey-steps { display: flex; flex-direction: column; gap: 0; }
+.journey-step {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 0; position: relative;
+}
+.journey-step::before {
+  content: '';
+  position: absolute; left: 39px; top: 56px; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.journey-step:last-child::before { display: none; }
+.journey-step-left { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
+.journey-step-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  border: 1px solid; flex-shrink: 0; position: relative; z-index: 1;
+}
+.journey-step-right {
+  padding: 20px 0 40px 24px;
+  border-left: 1px solid transparent;
+}
+.journey-step-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.journey-step-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--cream); letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.journey-step-body { font-size: 14px; color: var(--cream2); line-height: 1.7; margin-bottom: 14px; max-width: 600px; }
+.journey-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.journey-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  font-size: 11px; color: var(--cream3);
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════ COMMERCIAL MODEL ═══════════════════════════════ */
+#commercial { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+.price-col {
+  background: var(--bg3);
+  padding: 28px 20px;
+  display: flex; flex-direction: column; gap: 0;
+  transition: background 0.2s;
+}
+.price-col:hover { background: var(--bg4); }
+.price-col.featured { background: var(--amber-dim); }
+.price-col.featured:hover { background: rgba(212,136,42,0.16); }
+.price-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.price-amount {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px; font-weight: 800;
+  color: var(--cream);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.price-period { font-size: 11px; color: var(--cream3); margin-bottom: 20px; }
+.price-divider { height: 1px; background: var(--border); margin-bottom: 16px; }
+.price-feat {
+  font-size: 12px; color: var(--cream2);
+  display: flex; gap: 7px; align-items: flex-start;
+  margin-bottom: 8px; line-height: 1.4;
+}
+.feat-check { font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+.feat-check.yes { color: var(--green); }
+.feat-check.no { color: var(--cream3); opacity: 0.4; }
+
+/* Revenue streams */
+.revenue-streams { display: flex; flex-direction: column; gap: 14px; }
+.rev-row { display: flex; align-items: center; gap: 16px; }
+.rev-name { font-size: 13px; color: var(--cream2); width: 200px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.rev-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.rev-bar-wrap { flex: 1; height: 3px; background: var(--border2); border-radius: 99px; overflow: hidden; }
+.rev-bar-fill { height: 100%; border-radius: 99px; }
+.rev-pct { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--cream2); width: 36px; text-align: right; }
+
+/* ═══════════════════════════════ ROADMAP ═══════════════════════════════ */
+#roadmap { background: var(--bg); }
+.roadmap-phases {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  position: relative;
+}
+.rm-phase {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 20px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.rm-phase:hover { border-color: var(--border2); }
+.rm-phase.now { border-color: var(--amber); }
+.rm-phase-status {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+.rm-status-dot { width: 6px; height: 6px; border-radius: 50%; }
+.rm-phase-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--cream); letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.rm-phase-sub { font-size: 12px; color: var(--cream3); margin-bottom: 16px; line-height: 1.5; }
+.rm-items { display: flex; flex-direction: column; gap: 6px; }
+.rm-item {
+  font-size: 11px; color: var(--cream2);
+  display: flex; gap: 7px; align-items: flex-start;
+  font-family: 'DM Mono', monospace;
+}
+.rm-item-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--cream3); flex-shrink: 0; margin-top: 5px; }
+
+/* ═══════════════════════════════ TEAM / TRACTION ═══════════════════════════════ */
+#traction { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.traction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+.traction-card {
+  background: var(--bg3);
+  padding: 28px 24px;
+  transition: background 0.2s;
+}
+.traction-card:hover { background: var(--bg4); }
+.traction-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px; font-weight: 800;
+  color: var(--amber); letter-spacing: -0.04em;
+  line-height: 1; margin-bottom: 6px;
+}
+.traction-label { font-size: 12px; color: var(--cream2); line-height: 1.4; }
+.traction-sub { font-size: 11px; color: var(--cream3); margin-top: 4px; font-family: 'DM Mono', monospace; }
+
+/* ═══════════════════════════════ THE ASK ═══════════════════════════════ */
+#ask { background: var(--bg); }
+.ask-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 48px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.ask-card { background: var(--bg3); padding: 32px 28px; }
+.ask-card-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--amber); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px; }
+.ask-item { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+.ask-item-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--amber); flex-shrink: 0; width: 20px; }
+.ask-item-text { font-size: 14px; color: var(--cream2); line-height: 1.5; }
+.ask-total { background: var(--amber-dim); border: 1px solid var(--amber); border-radius: 4px; padding: 28px; text-align: center; margin-bottom: 2px; }
+.ask-total-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--amber); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.ask-total-amount { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: var(--cream); letter-spacing: -0.04em; }
+
+/* ═══════════════════════════════ FOOTER ═══════════════════════════════ */
+footer {
+  padding: 48px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; z-index: 1;
+}
+.footer-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--cream); letter-spacing: -0.02em; }
+.footer-logo span { color: var(--amber); }
+.footer-note { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--cream3); letter-spacing: 0.04em; }
+.footer-copy { font-size: 12px; color: var(--cream3); }
+
+/* ═══════════════════════════════ ANIMATIONS ═══════════════════════════════ */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════ UTILITY ═══════════════════════════════ */
+.amber { color: var(--amber); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tag { padding: 4px 10px; border: 1px solid var(--border2); border-radius: 2px; font-size: 11px; color: var(--cream3); font-family: 'DM Mono', monospace; }
+.tag.revenue { border-color: rgba(58,157,106,0.3); color: #3A9D6A; background: var(--green-dim); }
+.tag.hook { border-color: rgba(196,98,45,0.3); color: #C4622D; background: var(--coral-dim); }
+.tag.edu { border-color: rgba(123,92,255,0.3); color: #7B5CFF; background: var(--purple-dim); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.cap { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-logo">Idea<span class="amber">·</span>Co-pilot</div>
+  <div class="nav-links">
+    <a href="#problem" class="nav-link">Problem</a>
+    <a href="#architecture" class="nav-link">Architecture</a>
+    <a href="#journey" class="nav-link">Journey</a>
+    <a href="#commercial" class="nav-link">Commercial</a>
+    <a href="#roadmap" class="nav-link">Roadmap</a>
+    <a href="#ask" class="nav-link">The Ask</a>
+  </div>
+  <a href="#ask" class="nav-cta">Invest</a>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-label">Investor pitch deck · prototype v0.1 · confidential</div>
+  <h1 class="hero-title">From raw idea<br>to <em>investor-ready</em><br>in one session.</h1>
+  <p class="hero-sub">An AI-powered co-pilot that transforms startup concepts into structured pitch collaterals — through continuous, intelligent conversation.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-val">8</div>
+      <div class="hero-stat-label">Journey stages</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">5</div>
+      <div class="hero-stat-label">Subscription tiers</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">4</div>
+      <div class="hero-stat-label">Collateral types</div>
+    </div>
+    <div>
+      <div class="hero-stat-val">₹79k</div>
+      <div class="hero-stat-label">Peak MRR per seat</div>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <span class="badge">AI-powered</span>
+    <span class="badge">Enterprise-grade</span>
+    <span class="badge">OAuth 2.0</span>
+    <span class="badge">Multi-tenant</span>
+    <span class="badge">India-first</span>
+    <span class="badge">EdTech + SaaS</span>
+  </div>
+</section>
+
+<!-- ═══════════════ PROBLEM ═══════════════ -->
+<section id="problem">
+  <div class="section-wrap">
+    <div class="section-num fade-in">01 — The problem</div>
+    <h2 class="section-title fade-in">Great ideas die<br>in the <em class="amber">articulation gap.</em></h2>
+    <p class="section-sub fade-in">90% of founders have the spark. Fewer than 10% can translate it into a structured, investor-ready narrative — not because the idea is weak, but because the tools to do so don't exist.</p>
+    <div class="three-col">
+      <div class="fade-in" style="padding:28px;background:var(--bg3);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--coral);letter-spacing:-0.04em;margin-bottom:8px">₹2.4Cr</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:6px">avg. consulting cost</div>
+        <div style="font-size:13px;color:var(--cream3);line-height:1.6">to get a pitch deck professionally prepared by a strategy consulting firm</div>
+      </div>
+      <div class="fade-in" style="padding:28px;background:var(--bg3);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--amber);letter-spacing:-0.04em;margin-bottom:8px">6–8 wk</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:6px">average time to first deck</div>
+        <div style="font-size:13px;color:var(--cream3);line-height:1.6">from idea conception to a structured investor-ready narrative — momentum lost</div>
+      </div>
+      <div class="fade-in" style="padding:28px;background:var(--bg3);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--teal);letter-spacing:-0.04em;margin-bottom:8px">83%</div>
+        <div style="font-size:13px;font-weight:500;color:var(--cream);margin-bottom:6px">of ideas never get pitched</div>
+        <div style="font-size:13px;color:var(--cream3);line-height:1.6">not due to lack of merit — due to lack of structured articulation and validation</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ═══════════════ ARCHITECTURE ═══════════════ -->
+<section id="architecture">
+  <div class="section-wrap">
+    <div class="section-num fade-in">02 — Architecture</div>
+    <h2 class="section-title fade-in">Enterprise-grade<br>from <em class="amber">day one.</em></h2>
+    <p class="section-sub fade-in">Six defensive layers — security perimeter to data integration — built for scale, compliance, and institutional trust.</p>
+    <div class="arch-layers">
+
+      <div class="arch-layer fade-in">
+        <div class="arch-layer-header" onclick="toggleLayer(this)">
+          <div class="arch-layer-num">L0</div>
+          <div class="arch-layer-color" style="background:#C44040"></div>
+          <div class="arch-layer-info">
+            <div class="arch-layer-name">Security perimeter</div>
+            <div class="arch-layer-desc">WAF · DLP · Privacy controls · SIEM · Audit log</div>
+          </div>
+          <div class="arch-layer-toggle">▼</div>
+        </div>
+        <div class="arch-nodes">
+          <div class="arch-node" style="color:#C44040;border-color:rgba(196,64,64,0.3);background:rgba(196,64,64,0.08)">WAF — Web app firewall</div>
+          <div class="arch-node" style="color:#C44040;border-color:rgba(196,64,64,0.3);background:rgba(196,64,64,0.08)">DLP — Data loss prevention</div>
+          <div class="arch-node" style="color:#C44040;border-color:rgba(196,64,64,0.3);background:rgba(196,64,64,0.08)">Privacy controls — GDPR / DPDP</div>
+          <div class="arch-node" style="color:#C44040;border-color:rgba(196,64,64,0.3);background:rgba(196,64,64,0.08)">SIEM — Threat monitoring</div>
+          <div class="arch-node" style="color:#C44040;border-color:rgba(196,64,64,0.3);background:rgba(196,64,64,0.08)">Audit log — Immutable trail</div>
+        </div>
+      </div>
+
+      <div class="arch-layer fade-in">
+        <div class="arch-layer-header" onclick="toggleLayer(this)">
+          <div class="arch-layer-num">L1</div>
+          <div class="arch-layer-color" style="background:#D4882A"></div>
+          <div class="arch-layer-info">
+            <div class="arch-layer-name">Identity & access</div>
+            <div class="arch-layer-desc">OAuth 2.0 · SSO / SAML · RBAC · Sponsor gating · JWT</div>
+          </div>
+          <div class="arch-layer-toggle">▼</div>
+        </div>
+        <div class="arch-nodes">
+          <div class="arch-node" style="color:#D4882A;border-color:rgba(212,136,42,0.3);background:rgba(212,136,42,0.08)">OAuth 2.0 — Google / GitHub</div>
+          <div class="arch-node" style="color:#D4882A;border-color:rgba(212,136,42,0.3);background:rgba(212,136,42,0.08)">SSO / SAML — Enterprise login</div>
+          <div class="arch-node" style="color:#D4882A;border-color:rgba(212,136,42,0.3);background:rgba(212,136,42,0.08)">RBAC — Role-based access</div>
+          <div class="arch-node" style="color:#D4882A;border-color:rgba(212,136,42,0.3);background:rgba(212,136,42,0.08)">Sponsor layer — Gated features</div>
+          <div class="arch-node" style="color:#D4882A;border-color:rgba(212,136,42,0.3);background:rgba(212,136,42,0.08)">Token mgmt — JWT / refresh</div>
+        </div>
+      </div>
+
+      <div class="arch-layer fade-in">
+        <div class="arch-layer-header" onclick="toggleLayer(this)">
+          <div class="arch-layer-num">L2</div>
+          <div class="arch-layer-color" style="background:#2A9D8B"></div>
+          <div class="arch-layer-info">
+            <div class="arch-layer-name">UI shell</div>
+            <div class="arch-layer-desc">Personal dashboard · Enterprise dashboard · Realtime collab · Export</div>
+          </div>
+          <div class="arch-layer-toggle">▼</div>
+        </div>
+        <div class="arch-nodes">
+          <div class="arch-node" style="color:#2A9D8B;border-color:rgba(42,157,139,0.3);background:rgba(42,157,139,0.08)">Personal dashboard — Ideation + history</div>
+          <div class="arch-node" style="color:#2A9D8B;border-color:rgba(42,157,139,0.3);background:rgba(42,157,139,0.08)">Enterprise dashboard — Team + admin + billing</div>
+          <div class="arch-node" style="color:#2A9D8B;border-color:rgba(42,157,139,0.3);background:rgba(42,157,139,0.08)">Realtime collab — WebSocket + cursors</div>
+          <div class="arch-node" style="color:#2A9D8B;border-color:rgba(42,157,139,0.3);background:rgba(42,157,139,0.08)">Export — PDF · PPTX · Notion · API</div>
+        </div>
+      </div>
+
+      <div class="arch-layer fade-in">
+        <div class="arch-layer-header" onclick="toggleLayer(this)">
+          <div class="arch-layer-num">L3</div>
+          <div class="arch-layer-color" style="background:#7B5CFF"></div>
+          <div class="arch-layer-info">
+            <div class="arch-layer-name">State engine</div>
+            <div class="arch-layer-desc">messages[ ] · signals{ } · idea{ } · pattern matching · collaterals{ }</div>
+          </div>
+          <div class="arch-layer-toggle">▼</div>
+        </div>
+        <div class="arch-nodes">
+          <div class="arch-node" style="color:#7B5CFF;border-color:rgba(123,92,255,0.3);background:rgba(123,92,255,0.08)">messages[ ] — Full conversation history</div>
+          <div class="arch-node" style="color:#7B5CFF;border-color:rgba(123,92,255,0.3);background:rgba(123,92,255,0.08)">signals{ } — 4 idea dimensions</div>
+          <div class="arch-node" style="color:#7B5CFF;border-color:rgba(123,92,255,0.3);background:rgba(123,92,255,0.08)">idea{ } — Versioned snapshots</div>
+          <div class="arch-node" style="color:#7B5CFF;border-color:rgba(123,92,255,0.3);background:rgba(123,92,255,0.08)">Pattern matching — Semantic dedup</div>
+          <div class="arch-node" style="color:#7B5CFF;border-color:rgba(123,92,255,0.3);background:rgba(123,92,255,0.08)">collaterals{ } — Generated assets cache</div>
+        </div>
+      </div>
+
+      <div class="arch-layer fade-in">
+        <div class="arch-layer-header" onclick="toggleLayer(this)">
+          <div class="arch-layer-num">L4</div>
+          <div class="arch-layer-color" style="background:#C4622D"></div>
+          <div class="arch-layer-info">
+            <div class="arch-layer-name">AI layer</div>
+            <div class="arch-layer-desc">claude-sonnet-4 · JSON contract · Web search · Domain agents</div>
+          </div>
+          <div class="arch-layer-toggle">▼</div>
+        </div>
+        <div class="arch-nodes">
+          <div class="arch-node" style="color:#C4622D;border-color:rgba(196,98,45,0.3);background:rgba(196,98,45,0.08)">System prompt — Role + JSON schema</div>
+          <div class="arch-node" style="color:#C4622D;border-color:rgba(196,98,45,0.3);background:rgba(196,98,45,0.08)">callClaude( ) — History + parse</div>
+          <div class="arch-node" style="color:#C4622D;border-color:rgba(196,98,45,0.3);background:rgba(196,98,45,0.08)">Web search tool — Live market data</div>
+          <div class="arch-node" style="color:#C4622D;border-color:rgba(196,98,45,0.3);background:rgba(196,98,45,0.08)">JSON response — reply · signals · collaterals</div>
+        </div>
+      </div>
+
+      <div class="arch-layer fade-in">
+        <div class="arch-layer-header" onclick="toggleLayer(this)">
+          <div class="arch-layer-num">L5</div>
+          <div class="arch-layer-color" style="background:#3A7BD5"></div>
+          <div class="arch-layer-info">
+            <div class="arch-layer-name">Data & integration</div>
+            <div class="arch-layer-desc">PostgreSQL · pgvector · Redis · Crunchbase · PitchBook · Analytics</div>
+          </div>
+          <div class="arch-layer-toggle">▼</div>
+        </div>
+        <div class="arch-nodes">
+          <div class="arch-node" style="color:#3A7BD5;border-color:rgba(58,123,213,0.3);background:rgba(58,123,213,0.08)">Idea store — PostgreSQL</div>
+          <div class="arch-node" style="color:#3A7BD5;border-color:rgba(58,123,213,0.3);background:rgba(58,123,213,0.08)">Vector store — pgvector / Pinecone</div>
+          <div class="arch-node" style="color:#3A7BD5;border-color:rgba(58,123,213,0.3);background:rgba(58,123,213,0.08)">Realtime bus — Redis pub/sub</div>
+          <div class="arch-node" style="color:#3A7BD5;border-color:rgba(58,123,213,0.3);background:rgba(58,123,213,0.08)">Crunchbase · PitchBook APIs</div>
+          <div class="arch-node" style="color:#3A7BD5;border-color:rgba(58,123,213,0.3);background:rgba(58,123,213,0.08)">Analytics — BI / Tableau / Power BI</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ═══════════════ USER JOURNEY ═══════════════ -->
+<section id="journey">
+  <div class="section-wrap">
+    <div class="section-num fade-in">03 — User journey</div>
+    <h2 class="section-title fade-in">Five steps from<br><em class="amber">spark to pitch.</em></h2>
+    <p class="section-sub fade-in">A tightly designed journey where every stage has a commercial hook, an education layer, and a clear upgrade moment.</p>
+    <div class="journey-steps">
+
+      <div class="journey-step fade-in">
+        <div class="journey-step-left">
+          <div class="journey-step-dot" style="color:#D4882A;border-color:#D4882A;background:rgba(212,136,42,0.1)">01</div>
+        </div>
+        <div class="journey-step-right">
+          <div class="journey-step-label" style="color:#D4882A">Discover</div>
+          <div class="journey-step-title">Sign in, pick your persona</div>
+          <div class="journey-step-body">OAuth in under 60 seconds. GDPR/DPDP consent inline. Users choose between personal ideator or enterprise team — routing them to the right dashboard immediately. Sponsor-gated features visible but locked, creating aspiration from the first screen.</div>
+          <div class="journey-chips">
+            <span class="journey-chip">OAuth 2.0</span>
+            <span class="journey-chip">Privacy consent</span>
+            <span class="journey-chip">Persona routing</span>
+            <span class="journey-chip">Sponsor gate visible</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag hook">Hook: sub-60s onboarding</span>
+            <span class="tag revenue">Revenue: tier selection</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-in">
+        <div class="journey-step-left">
+          <div class="journey-step-dot" style="color:#2A9D8B;border-color:#2A9D8B;background:rgba(42,157,139,0.1)">02</div>
+        </div>
+        <div class="journey-step-right">
+          <div class="journey-step-label" style="color:#2A9D8B">Ideate</div>
+          <div class="journey-step-title">One sharp question at a time</div>
+          <div class="journey-step-body">The AI asks one question — never a form. Each answer confirms a signal dimension: problem, market, solution, or business model. The sidebar readiness score climbs in real time, pulling users toward completion. Free users hit a paywall at exchange 3. Edu users get guided playbook mode.</div>
+          <div class="journey-chips">
+            <span class="journey-chip">Signal tracking</span>
+            <span class="journey-chip">Readiness score</span>
+            <span class="journey-chip">Versioned snapshots</span>
+            <span class="journey-chip">Collab cursors</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag hook">Hook: paywall at exchange 3</span>
+            <span class="tag edu">Edu: guided playbooks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-in">
+        <div class="journey-step-left">
+          <div class="journey-step-dot" style="color:#7B5CFF;border-color:#7B5CFF;background:rgba(123,92,255,0.1)">03</div>
+        </div>
+        <div class="journey-step-right">
+          <div class="journey-step-label" style="color:#7B5CFF">Validate</div>
+          <div class="journey-step-title">"2 similar ideas found" — the sharpest hook</div>
+          <div class="journey-step-body">Pattern matching against the full network. Free users see the count but not the ideas — a curiosity hook that drives 40%+ of free-to-paid conversions. Pro users get sector-level signals. Growth users unlock cross-domain intelligence — the insight that changes how founders think.</div>
+          <div class="journey-chips">
+            <span class="journey-chip">Semantic matching</span>
+            <span class="journey-chip">Sector signals</span>
+            <span class="journey-chip">Cross-domain AI</span>
+            <span class="journey-chip">VC funding data</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag hook">Hook: curiosity-driven upgrade</span>
+            <span class="tag revenue">Revenue: strongest conversion point</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-in">
+        <div class="journey-step-left">
+          <div class="journey-step-dot" style="color:#C4622D;border-color:#C4622D;background:rgba(196,98,45,0.1)">04</div>
+        </div>
+        <div class="journey-step-right">
+          <div class="journey-step-label" style="color:#C4622D">Pitch</div>
+          <div class="journey-step-title">Four collaterals, generated simultaneously</div>
+          <div class="journey-step-body">When all four signals confirm, the co-pilot generates the full pitch deck outline, one-pager, problem-solution narrative, and live market sizing with TAM/SAM/SOM — in parallel, not sequentially. Free users get 2 of 4, watermarked. Pro gets all four, watermark-free, in every format.</div>
+          <div class="journey-chips">
+            <span class="journey-chip">Pitch deck outline</span>
+            <span class="journey-chip">One-pager</span>
+            <span class="journey-chip">PS narrative</span>
+            <span class="journey-chip">TAM/SAM/SOM</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag hook">Hook: watermark viral loop</span>
+            <span class="tag revenue">Revenue: format unlocks</span>
+            <span class="tag edu">Edu: portfolio export</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-in">
+        <div class="journey-step-left">
+          <div class="journey-step-dot" style="color:#3A9D6A;border-color:#3A9D6A;background:rgba(58,157,106,0.1)">05</div>
+        </div>
+        <div class="journey-step-right">
+          <div class="journey-step-label" style="color:#3A9D6A">Scale</div>
+          <div class="journey-step-title">Dashboard, team, ecosystem</div>
+          <div class="journey-step-body">The co-pilot becomes institutional memory. Idea library, team analytics, executive pipeline view. The data hostage hook: "You have 12 archived ideas — upgrade to access them." The sponsor layer enables VCs and accelerators to post challenges, creating a B2B revenue stream entirely separate from subscriptions.</div>
+          <div class="journey-chips">
+            <span class="journey-chip">Idea library</span>
+            <span class="journey-chip">Team analytics</span>
+            <span class="journey-chip">Sponsor challenges</span>
+            <span class="journey-chip">BI export</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag hook">Hook: data hostage + sponsor</span>
+            <span class="tag revenue">Revenue: enterprise + B2B flywheel</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ═══════════════ COMMERCIAL ═══════════════ -->
+<section id="commercial">
+  <div class="section-wrap">
+    <div class="section-num fade-in">04 — Commercial model</div>
+    <h2 class="section-title fade-in">Five tiers.<br><em class="amber">Six revenue streams.</em></h2>
+    <p class="section-sub fade-in">India-first pricing with a freemium funnel, an education layer, and a B2B sponsor programme that creates institutional demand independent of subscriptions.</p>
+
+    <div class="pricing-grid fade-in">
+      <div class="price-col">
+        <div class="price-tag" style="color:#A8A39A">Free</div>
+        <div class="price-amount">₹0</div>
+        <div class="price-period">forever</div>
+        <div class="price-divider"></div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> 3 ideas / month</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Basic collaterals</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> 3 free lessons</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Watermarked PDF</div>
+        <div class="price-feat"><span class="feat-check no">✗</span> Pattern matching</div>
+        <div class="price-feat"><span class="feat-check no">✗</span> Expert consult</div>
+        <div class="price-feat"><span class="feat-check no">✗</span> Live market data</div>
+      </div>
+      <div class="price-col">
+        <div class="price-tag" style="color:#7B5CFF">Learn</div>
+        <div class="price-amount">₹4,990</div>
+        <div class="price-period">per month</div>
+        <div class="price-divider"></div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> 10 ideas / month</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Full edu library</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Guided playbooks</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Peer mentoring</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Portfolio export</div>
+        <div class="price-feat"><span class="feat-check no">✗</span> Pattern matching</div>
+        <div class="price-feat"><span class="feat-check no">✗</span> Expert consult</div>
+      </div>
+      <div class="price-col featured">
+        <div class="price-tag" style="color:#D4882A">Pro · Most popular</div>
+        <div class="price-amount">₹19,990</div>
+        <div class="price-period">per month</div>
+        <div class="price-divider"></div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Unlimited ideas</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> All 4 collaterals</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Pattern matching</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Live market data</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> PPTX + Notion</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Full edu content</div>
+        <div class="price-feat"><span class="feat-check no">✗</span> Expert consult</div>
+      </div>
+      <div class="price-col">
+        <div class="price-tag" style="color:#2A9D8B">Growth</div>
+        <div class="price-amount">₹79,990</div>
+        <div class="price-period">per month</div>
+        <div class="price-divider"></div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Everything in Pro</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> 2 expert consults/mo</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> 5 collaborators</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Cross-domain signals</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Live workshops</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Sponsor visibility</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Cert of completion</div>
+      </div>
+      <div class="price-col">
+        <div class="price-tag" style="color:#3A7BD5">Enterprise</div>
+        <div class="price-amount" style="font-size:20px;padding-top:4px">Custom</div>
+        <div class="price-period">annual contract</div>
+        <div class="price-divider"></div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Unlimited seats</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> White-label edu</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> SSO / SCIM / audit</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Private idea vault</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Sponsor programme</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> L&D integration</div>
+        <div class="price-feat"><span class="feat-check yes">✓</span> Dedicated success</div>
+      </div>
+    </div>
+
+    <div class="section-num fade-in" style="margin-bottom:24px">Revenue stream mix</div>
+    <div class="revenue-streams fade-in">
+      <div class="rev-row"><div class="rev-name"><div class="rev-dot" style="background:#3A7BD5"></div>Subscriptions</div><div class="rev-bar-wrap"><div class="rev-bar-fill" style="width:45%;background:#3A7BD5"></div></div><div class="rev-pct">45%</div></div>
+      <div class="rev-row"><div class="rev-name"><div class="rev-dot" style="background:#7B5CFF"></div>Education / certs</div><div class="rev-bar-wrap"><div class="rev-bar-fill" style="width:18%;background:#7B5CFF"></div></div><div class="rev-pct">18%</div></div>
+      <div class="rev-row"><div class="rev-name"><div class="rev-dot" style="background:#3A7BD5"></div>Enterprise contracts</div><div class="rev-bar-wrap"><div class="rev-bar-fill" style="width:15%;background:#3A7BD5"></div></div><div class="rev-pct">15%</div></div>
+      <div class="rev-row"><div class="rev-name"><div class="rev-dot" style="background:#2A9D8B"></div>Consultant on call</div><div class="rev-bar-wrap"><div class="rev-bar-fill" style="width:12%;background:#2A9D8B"></div></div><div class="rev-pct">12%</div></div>
+      <div class="rev-row"><div class="rev-name"><div class="rev-dot" style="background:#C4622D"></div>Sponsor fees</div><div class="rev-bar-wrap"><div class="rev-bar-fill" style="width:7%;background:#C4622D"></div></div><div class="rev-pct">7%</div></div>
+      <div class="rev-row"><div class="rev-name"><div class="rev-dot" style="background:#D4882A"></div>API / integrations</div><div class="rev-bar-wrap"><div class="rev-bar-fill" style="width:3%;background:#D4882A"></div></div><div class="rev-pct">3%</div></div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ═══════════════ ROADMAP ═══════════════ -->
+<section id="roadmap">
+  <div class="section-wrap">
+    <div class="section-num fade-in">05 — Roadmap</div>
+    <h2 class="section-title fade-in">From prototype<br>to <em class="amber">ecosystem.</em></h2>
+    <p class="section-sub fade-in">Five phases, 18 months. Each phase expands both the product and the commercial model.</p>
+    <div class="roadmap-phases fade-in">
+
+      <div class="rm-phase now">
+        <div class="rm-phase-status" style="color:#D4882A"><div class="rm-status-dot" style="background:#D4882A"></div>Now · Live</div>
+        <div class="rm-phase-title">Web co-pilot</div>
+        <div class="rm-phase-sub">Working prototype with 3 generational themes and 5 user sessions</div>
+        <div class="rm-items">
+          <div class="rm-item"><div class="rm-item-dot"></div>AI ideation chat</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>4 collateral types</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Education library</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>3 UX themes</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>5 concurrent users</div>
+        </div>
+      </div>
+
+      <div class="rm-phase">
+        <div class="rm-phase-status" style="color:#3A7BD5"><div class="rm-status-dot" style="background:#3A7BD5"></div>Q3 2025</div>
+        <div class="rm-phase-title">Mobile app</div>
+        <div class="rm-phase-sub">iOS + Android with voice capture and offline mode</div>
+        <div class="rm-items">
+          <div class="rm-item"><div class="rm-item-dot"></div>iOS + Android native</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Voice idea capture</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Offline mode</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Push notifications</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Enterprise MDM</div>
+        </div>
+      </div>
+
+      <div class="rm-phase">
+        <div class="rm-phase-status" style="color:#2A9D8B"><div class="rm-status-dot" style="background:#2A9D8B"></div>Q4 2025</div>
+        <div class="rm-phase-title">Consultant on call</div>
+        <div class="rm-phase-sub">Live video calls with vetted VCs and domain experts</div>
+        <div class="rm-items">
+          <div class="rm-item"><div class="rm-item-dot"></div>Live video — 30 min</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>VC expert network</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Async review — ₹39,990</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Pre-briefed via AI</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Expert ratings</div>
+        </div>
+      </div>
+
+      <div class="rm-phase">
+        <div class="rm-phase-status" style="color:#C4622D"><div class="rm-status-dot" style="background:#C4622D"></div>Q1 2026</div>
+        <div class="rm-phase-title">AI consultant</div>
+        <div class="rm-phase-sub">Domain-specific AI agents available 24/7 on-demand</div>
+        <div class="rm-items">
+          <div class="rm-item"><div class="rm-item-dot"></div>Domain AI agents</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>24/7 availability</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Multi-lingual</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Sector specialisation</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Hybrid AI + human</div>
+        </div>
+      </div>
+
+      <div class="rm-phase">
+        <div class="rm-phase-status" style="color:#7B5CFF"><div class="rm-status-dot" style="background:#7B5CFF"></div>Q2 2026</div>
+        <div class="rm-phase-title">Ecosystem</div>
+        <div class="rm-phase-sub">VC marketplace, cohort programmes, open API platform</div>
+        <div class="rm-items">
+          <div class="rm-item"><div class="rm-item-dot"></div>VC deal marketplace</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Cohort programmes</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Open API platform</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Accelerator white-label</div>
+          <div class="rm-item"><div class="rm-item-dot"></div>Govt / PSU tie-ups</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ═══════════════ TRACTION ═══════════════ -->
+<section id="traction">
+  <div class="section-wrap">
+    <div class="section-num fade-in">06 — Traction</div>
+    <h2 class="section-title fade-in">Built in one session.<br><em class="amber">Proof of concept.</em></h2>
+    <p class="section-sub fade-in">The prototype itself is the traction — a fully functional AI co-pilot built from concept to working product in a single co-pilot session.</p>
+    <div class="traction-grid fade-in">
+      <div class="traction-card">
+        <div class="traction-val">1</div>
+        <div class="traction-label">Session to build the prototype</div>
+        <div class="traction-sub">concept → working product</div>
+      </div>
+      <div class="traction-card">
+        <div class="traction-val">5</div>
+        <div class="traction-label">Concurrent users supported</div>
+        <div class="traction-sub">co-founder sessions live</div>
+      </div>
+      <div class="traction-card">
+        <div class="traction-val">3</div>
+        <div class="traction-label">Generational UX themes</div>
+        <div class="traction-sub">millennial · gen-z · gen-alpha</div>
+      </div>
+      <div class="traction-card">
+        <div class="traction-val">6</div>
+        <div class="traction-label">Architecture layers designed</div>
+        <div class="traction-sub">security → data integration</div>
+      </div>
+    </div>
+    <div style="padding:32px;background:var(--amber-dim);border:1px solid rgba(212,136,42,0.2);border-radius:4px;font-size:16px;color:var(--cream2);line-height:1.8;font-style:italic;border-left:3px solid var(--amber)" class="fade-in">
+      "We didn't just design the product — we validated the hypothesis. A non-technical founder can go from a rough idea to a structured investor pitch in a single conversation. That's the product. That's the proof."
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ═══════════════ THE ASK ═══════════════ -->
+<section id="ask">
+  <div class="section-wrap">
+    <div class="section-num fade-in">07 — The ask</div>
+    <h2 class="section-title fade-in">Seed round.<br><em class="amber">₹2.4 Crore.</em></h2>
+    <p class="section-sub fade-in">18 months of runway to take the prototype to product-market fit across the Pro and Growth tiers.</p>
+    <div class="ask-grid fade-in">
+      <div class="ask-card">
+        <div class="ask-card-title">Use of funds</div>
+        <div class="ask-item"><div class="ask-item-num">40%</div><div class="ask-item-text">Product engineering — Next.js frontend, Node backend, PostgreSQL + pgvector, auth layer, API proxy</div></div>
+        <div class="ask-item"><div class="ask-item-num">25%</div><div class="ask-item-text">AI & data layer — Claude API costs, Crunchbase/PitchBook integrations, pattern matching pipeline</div></div>
+        <div class="ask-item"><div class="ask-item-num">20%</div><div class="ask-item-text">Go-to-market — First 1,000 Pro users, accelerator partnerships, content and community</div></div>
+        <div class="ask-item"><div class="ask-item-num">15%</div><div class="ask-item-text">Education content — 30 modules, live workshop programme, certification infrastructure</div></div>
+      </div>
+      <div class="ask-card">
+        <div class="ask-card-title">18-month milestones</div>
+        <div class="ask-item"><div class="ask-item-num">M3</div><div class="ask-item-text">Production Next.js codebase live, GitHub repo, Vercel hosted, API proxy secure</div></div>
+        <div class="ask-item"><div class="ask-item-num">M6</div><div class="ask-item-text">500 Pro users, mobile app beta, pattern matching live, first enterprise pilot</div></div>
+        <div class="ask-item"><div class="ask-item-num">M12</div><div class="ask-item-text">2,000 Pro users, consultant on call launched, 3 enterprise accounts, ₹40L ARR</div></div>
+        <div class="ask-item"><div class="ask-item-num">M18</div><div class="ask-item-text">Series A ready — ₹1.2Cr ARR, AI consultant live, sponsor marketplace operational</div></div>
+      </div>
+    </div>
+    <div class="ask-total fade-in">
+      <div class="ask-total-label">Total seed ask</div>
+      <div class="ask-total-amount">₹2,40,00,000</div>
+      <div style="font-size:13px;color:var(--cream3);margin-top:8px;font-family:'DM Mono',monospace">18 months runway · equity discussion on request</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ */
+<footer>
+  <div class="footer-logo">Idea<span>·</span>Co-pilot</div>
+  <div class="footer-note">CONFIDENTIAL — FOR INVESTOR USE ONLY · prototype v0.1</div>
+  <div class="footer-copy">© 2025 Idea Co-pilot · All rights reserved</div>
+</footer>
+
+<script>
+/* Accordion layers */
+function toggleLayer(header) {
+  const nodes = header.nextElementSibling;
+  const toggle = header.querySelector('.arch-layer-toggle');
+  nodes.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+/* Scroll-triggered fade-in */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* Open first arch layer by default */
+document.querySelector('.arch-layer-header').click();
+</script>
+</body>
+</html>
