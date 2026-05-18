@@ -1,10 +1,27 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Sidebar from "./components/Sidebar";
 import ChatPanel from "./components/ChatPanel";
 import CollateralsPanel from "./components/CollateralsPanel";
 import { AiResponse, ChatMessage, Collaterals, Signal } from "@/lib/types";
+
+const STORAGE_KEYS = {
+  bubbles:     "idea-copilot:bubbles",
+  history:     "idea-copilot:history",
+  signals:     "idea-copilot:signals",
+  collaterals: "idea-copilot:collaterals",
+} as const;
+
+function loadFromStorage<T>(key: string, fallback: T): T {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 interface BubbleMessage {
   role: "user" | "assistant";
@@ -37,12 +54,50 @@ const WELCOME: BubbleMessage = {
 };
 
 export default function Home() {
-  const [bubbles, setBubbles] = useState<BubbleMessage[]>([WELCOME]);
-  const [history, setHistory] = useState<ChatMessage[]>([]);
-  const [signals, setSignals] = useState<Set<Signal>>(new Set());
-  const [collaterals, setCollaterals] = useState<Collaterals | null>(null);
+  const [bubbles, setBubbles] = useState<BubbleMessage[]>(() => {
+    const saved = loadFromStorage<BubbleMessage[]>(STORAGE_KEYS.bubbles, [WELCOME]);
+    // Clear any half-finished streaming bubble from a previous crash
+    return saved.map((b) => ({ ...b, streaming: false }));
+  });
+  const [history, setHistory] = useState<ChatMessage[]>(() =>
+    loadFromStorage<ChatMessage[]>(STORAGE_KEYS.history, [])
+  );
+  const [signals, setSignals] = useState<Set<Signal>>(() => {
+    const arr = loadFromStorage<Signal[]>(STORAGE_KEYS.signals, []);
+    return new Set(arr);
+  });
+  const [collaterals, setCollaterals] = useState<Collaterals | null>(() =>
+    loadFromStorage<Collaterals | null>(STORAGE_KEYS.collaterals, null)
+  );
   const [isStreaming, setIsStreaming] = useState(false);
   const [activeTab, setActiveTab] = useState<"chat" | "collaterals">("chat");
+
+  // Persist state to localStorage whenever it changes
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.bubbles, JSON.stringify(bubbles));
+  }, [bubbles]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
+  }, [history]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.signals, JSON.stringify(Array.from(signals)));
+  }, [signals]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.collaterals, JSON.stringify(collaterals));
+  }, [collaterals]);
+
+  const resetSession = useCallback(() => {
+    if (!confirm("Start a new session? This will clear the current conversation.")) return;
+    setBubbles([WELCOME]);
+    setHistory([]);
+    setSignals(new Set());
+    setCollaterals(null);
+    setActiveTab("chat");
+    Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+  }, []);
 
   const collateralsReady = collaterals
     ? [collaterals.pitchDeck, collaterals.onePager, collaterals.narrative, collaterals.market].filter(Boolean).length
@@ -190,7 +245,7 @@ export default function Home() {
       />
 
       <main className="flex flex-col flex-1 min-w-0">
-        <div className="flex border-b border-gray-200 bg-white">
+        <div className="flex items-center border-b border-gray-200 bg-white">
           {(["chat", "collaterals"] as const).map((tab) => (
             <button
               key={tab}
@@ -210,6 +265,13 @@ export default function Home() {
               )}
             </button>
           ))}
+          <button
+            onClick={resetSession}
+            className="ml-auto mr-3 flex items-center gap-1 px-3 py-1.5 text-xs text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors"
+            title="Clear and start a new session"
+          >
+            ↺ New session
+          </button>
         </div>
 
         {activeTab === "chat" ? (
